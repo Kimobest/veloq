@@ -1,0 +1,44 @@
+[package]
+name = "veloq"
+version = "0.1.0"
+edition = "2021"
+authors = ["Kareem Alaa <151074747+Kimobest@users.noreply.github.com>"]
+description = "Blazing-fast local Hybrid Search Engine (HNSW Vector Index + Okapi BM25 + RRF) with interactive Terminal UI, CLI, and JSON REST API."
+license = "MIT"
+repository = "https://github.com/Kimobest/veloq"
+keywords = ["vector-search", "hnsw", "bm25", "hybrid-search", "rag"]
+categories = ["algorithms", "command-line-utilities", "database-implementations", "science"]
+readme = "README.md"
+
+[lib]
+name = "veloq"
+path = "src/lib.rs"
+
+[[bin]]
+name = "veloq"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.7"
+bincode = "1.3"
+clap = { version = "4.5", features = ["derive"] }
+colored = "2.1"
+crossterm = "0.28"
+rand = "0.8"
+rand_chacha = "0.3"
+ratatui = "0.28"
+rayon = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0"
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros", "net", "signal"] }
+walkdir = "2.5"
+
+[dev-dependencies]
+tempfile = "3.13"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

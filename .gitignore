@@ -1,0 +1,12 @@
+/target
+**/*.rs.bk
+*.veloq
+.veloq/
+veloq.idx
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+scratch/
